@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-08-13T10:22:22.648062" rpa="false" schemaversion="5">
+<suite id="s1" name="Fetchotp" source="C:\Users\2389020\Documents\VibeCoding\PythonProject\Fetchotp.robot">
+<test id="s1-t1" name="Fetch OTP From Email" line="10">
+<kw name="Get Email" owner="OtpLibrary">
+<msg time="2025-08-13T10:22:25.636662" level="INFO">${EMAIL} = karliharshavardhan@gmail.com</msg>
+<var>${EMAIL}</var>
+<doc>Return EMAIL from .env file only.</doc>
+<status status="PASS" start="2025-08-13T10:22:25.634142" elapsed="0.002607"/>
+</kw>
+<kw name="Get Password" owner="OtpLibrary">
+<msg time="2025-08-13T10:22:25.638234" level="INFO">${PASSWORD} = kgvj tjpo zuje hlcv</msg>
+<var>${PASSWORD}</var>
+<doc>Return PASSWORD from .env file only.</doc>
+<status status="PASS" start="2025-08-13T10:22:25.637832" elapsed="0.000483"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:25.639808" level="INFO">Opening browser 'Chrome' to base url 'http://127.0.0.1:5000/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-13T10:22:25.639133" elapsed="6.071182"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-13T10:22:31.710957" elapsed="0.054698"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@name='name']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-13T10:22:31.766535" elapsed="0.080931"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:31.848266" level="INFO">Typing text 'Harshavardhan' into text field 'xpath=//input[@name='name']'.</msg>
+<arg>xpath=//input[@name='name']</arg>
+<arg>Harshavardhan</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:31.847963" elapsed="0.181737"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:32.030706" level="INFO">Typing text 'karliharshavardhan@gmail.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:32.030294" elapsed="0.254269"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:32.286245" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:32.285280" elapsed="4.541781"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-13T10:22:41.831390" level="INFO">Slept 5 seconds.</msg>
+<arg>5</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-13T10:22:36.830443" elapsed="5.001158"/>
+</kw>
+<kw name="Fetch Otp" owner="OtpLibrary">
+<msg time="2025-08-13T10:22:46.900729" level="INFO">${otp} = 921176</msg>
+<var>${otp}</var>
+<arg>${EMAIL}</arg>
+<arg>${PASSWORD}</arg>
+<doc>Fetch the latest 6-digit OTP from email.</doc>
+<status status="PASS" start="2025-08-13T10:22:41.833657" elapsed="5.067260"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>OTP received: ${otp}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-13T10:22:46.901989" elapsed="0.000578"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@name='otp']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-13T10:22:46.902987" elapsed="0.040263"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:46.947595" level="INFO">Typing text '921176' into text field 'xpath=//input[@name='otp']'.</msg>
+<arg>xpath=//input[@name='otp']</arg>
+<arg>${otp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:46.947086" elapsed="0.263034"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:47.210947" level="INFO">Clicking button '//button[@type='submit']'.</msg>
+<arg>//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:47.210598" elapsed="0.230219"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[text()='Registration successful!']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-13T10:22:47.441468" elapsed="0.112286"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:47.554707" level="INFO">Verifying element 'xpath=//div[text()='Registration successful!']' contains exact text 'Registration successful!'.</msg>
+<arg>xpath=//div[text()='Registration successful!']</arg>
+<arg>Registration successful!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-08-13T10:22:47.554287" elapsed="0.043801"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-08-13T10:22:47.598890" elapsed="6.953569"/>
+</kw>
+<status status="PASS" start="2025-08-13T10:22:25.631767" elapsed="28.921793"/>
+</test>
+<test id="s1-t2" name="Trying with incorrect otp" line="34">
+<kw name="Get Email" owner="OtpLibrary">
+<msg time="2025-08-13T10:22:54.555399" level="INFO">${EMAIL} = karliharshavardhan@gmail.com</msg>
+<var>${EMAIL}</var>
+<doc>Return EMAIL from .env file only.</doc>
+<status status="PASS" start="2025-08-13T10:22:54.555279" elapsed="0.000140"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:54.555932" level="INFO">Opening browser 'Chrome' to base url 'http://127.0.0.1:5000/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-13T10:22:54.555768" elapsed="4.691735"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.248504" elapsed="0.045010"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@name='name']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.293977" elapsed="0.045090"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:59.339653" level="INFO">Typing text 'Harshavardhan' into text field 'xpath=//input[@name='name']'.</msg>
+<arg>xpath=//input[@name='name']</arg>
+<arg>Harshavardhan</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.339468" elapsed="0.087724"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:59.427712" level="INFO">Typing text 'karliharshavardhan@gmail.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.427506" elapsed="0.092440"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:22:59.520768" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.520481" elapsed="0.086049"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-13T10:23:04.607644" level="INFO">Slept 5 seconds.</msg>
+<arg>5</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-13T10:22:59.607001" elapsed="5.000872"/>
+</kw>
+<kw name="Random Otp" owner="OtpLibrary">
+<msg time="2025-08-13T10:23:04.609210" level="INFO">${otp} = 390916</msg>
+<var>${otp}</var>
+<doc>Generate a random 6-digit OTP.</doc>
+<status status="PASS" start="2025-08-13T10:23:04.608726" elapsed="0.000599"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>OTP received: ${otp}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-13T10:23:04.610540" elapsed="0.000869"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@name='otp']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-13T10:23:04.612107" elapsed="0.032514"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:23:04.645274" level="INFO">Typing text '390916' into text field 'xpath=//input[@name='otp']'.</msg>
+<arg>xpath=//input[@name='otp']</arg>
+<arg>${otp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:23:04.645044" elapsed="0.108911"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:23:04.754905" level="INFO">Clicking button '//button[@type='submit']'.</msg>
+<arg>//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-13T10:23:04.754729" elapsed="0.097365"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2025-08-13T10:23:15.148585" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-13T10:23:15.149027" level="FAIL">Element 'xpath=//div[text()='Registration successful!']' not visible after 10 seconds.</msg>
+<arg>xpath=//div[text()='Registration successful!']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2025-08-13T10:23:04.852686" elapsed="10.333209">Element 'xpath=//div[text()='Registration successful!']' not visible after 10 seconds.</status>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<arg>xpath=//div[text()='Registration successful!']</arg>
+<arg>Registration successful!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="NOT RUN" start="2025-08-13T10:23:15.186404" elapsed="0.000062"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="NOT RUN" start="2025-08-13T10:23:15.186820" elapsed="0.000030"/>
+</kw>
+<status status="FAIL" start="2025-08-13T10:22:54.554976" elapsed="20.632179">Element 'xpath=//div[text()='Registration successful!']' not visible after 10 seconds.</status>
+</test>
+<status status="FAIL" start="2025-08-13T10:22:22.661405" elapsed="52.527120"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Fetchotp" id="s1" pass="1" fail="1" skip="0">Fetchotp</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
